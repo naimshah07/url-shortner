@@ -1,0 +1,195 @@
+# ============================================
+# DEPENDENCIES
+# ============================================
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+pnpm-store/
+.pnpm-store/
+
+# ============================================
+# LOCK FILES - DO NOT IGNORE
+# package-lock.json, yarn.lock, pnpm-lock.yaml
+# ARE intentionally NOT ignored here
+# ============================================
+
+# ============================================
+# ENVIRONMENT & SECRETS
+# ============================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# Private key / credential files
+*.pem
+*.key
+*.pub
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.der
+*_rsa
+*_dsa
+*_ecdsa
+*_ed25519
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+.ssh/
+
+# Service account / credential JSON files
+service-account*.json
+credentials.json
+client_secret*.json
+*ServiceAccount*.json
+*.credentials.json
+
+# ============================================
+# BUILD OUTPUT & GENERATED FILES
+# ============================================
+dist/
+build/
+.next/
+out/
+.turbo/
+.turbo-cache/
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# ============================================
+# TESTING & COVERAGE
+# ============================================
+coverage/
+*.lcov
+.nyc_output/
+junit.xml
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+.allure/
+.allure-results/
+
+# ============================================
+# PRISMA / DRIZZLE GENERATED
+# ============================================
+!prisma/schema.prisma
+prisma/generated/
+.drizzle/
+!drizzle.config.*
+
+# ============================================
+# TYPESCRIPT BUILD INFO
+# ============================================
+*.tsbuildinfo
+
+# ============================================
+# LOGS
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================
+# TEMPORARY FILES
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# ============================================
+# OPERATING SYSTEM FILES
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+
+# ============================================
+# IDE / EDITOR
+# ============================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/*.code-snippets
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.atom/
+.buildlog/
+.history/
+.vscodeproject
+
+# ============================================
+# PACKAGE MANAGER LOCAL
+# ============================================
+.npm
+.eslintcache
+.node_repl_history
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/releases
+.yarn/versions
+.yarnrc
+.yarnrc.yml
+.npmrc
+.pnpmfile.cjs
+.pnpmfile.js
+
+# ============================================
+# SUPABASE / FIREBASE / OTHER SDK LOCAL
+# ============================================
+.supabase/
+.firebase/
+.firebaserc
+.firebase-debug.log*

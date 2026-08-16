@@ -1,0 +1,4 @@
+# Frontend specific overrides (root .gitignore covers most)
+# Lock files: package-lock.json, yarn.lock, pnpm-lock.yaml should NOT be ignored
+dist-ssr/
+*.local
