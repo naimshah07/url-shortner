@@ -3,7 +3,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../store/slice/authSlice.js';
 import { logoutUser } from '../api/user.api.js';
-import { queryClient } from '../main.jsx';
+import { queryClient } from '../App.jsx';
 
 const Navbar = () => {
   const { isAuthenticated, user } = useSelector((state) => state.auth);

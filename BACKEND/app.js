@@ -15,10 +15,11 @@ dotenv.config({ path: "./.env" });
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+const CLIENT_URL_RAW = process.env.CLIENT_URL || "http://localhost:5173";
+const CLIENT_URLS = CLIENT_URL_RAW.split(",").map(url => url.trim());
 
 app.use(cors({
-    origin: CLIENT_URL,
+    origin: CLIENT_URLS,
     credentials: true
 }));
 

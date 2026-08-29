@@ -1,29 +1,16 @@
-# FRONTEND — URL Shortener
+# React + Vite
 
-This folder contains the React 19 + Vite frontend for the **URL Shortener** full-stack app.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Getting Started
+Currently, two official plugins are available:
 
-👉 **For full installation, architecture, API docs, and environment variable setup:**
-see the project root **[README.md](../README.md)**.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Quick Local Run
+## React Compiler
 
-```bash
-cd FRONTEND
-npm install
-cp .env.example .env        # then set VITE_API_URL=http://localhost:3000
-npm run dev                 # http://localhost:5173
-```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Stack (in this folder)
-- React 19 + Vite 6
-- TanStack React Router + React Query
-- Redux Toolkit (auth state)
-- Tailwind CSS v4 (via `@tailwindcss/vite` plugin)
-- Axios (with interceptors + `withCredentials: true`)
+## Expanding the ESLint configuration
 
-## Entry Points
-- `src/main.jsx` — Redux `Provider` → `QueryClientProvider` → `RouterProvider`
-- `src/RootLayout.jsx` — Navbar + `<Outlet/>`
-- `src/routing/routeTree.js` — Route tree: `/` (Home) · `/auth` (Login/Register) · `/dashboard` (Protected)
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

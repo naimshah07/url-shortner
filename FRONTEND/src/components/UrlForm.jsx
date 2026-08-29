@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createShortUrl } from '../api/shortUrl.api';
 import { useSelector } from 'react-redux';
-import { queryClient } from '../main.jsx';
+import { queryClient } from '../App.jsx';
 
 const UrlForm = () => {
   
