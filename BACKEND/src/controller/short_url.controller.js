@@ -11,7 +11,9 @@ export const createShortUrl = wrapAsync(async (req, res) => {
     } else {
         shortUrl = await createShortUrlWithoutUser(data.url);
     }
-    res.status(200).json({ shortUrl: process.env.APP_URL + shortUrl });
+    const base = String(process.env.APP_URL ?? "").replace(/\/$/, "");
+    const assembled = `${base}/${shortUrl}`;
+    res.status(200).json({ shortUrl: assembled });
 });
 
 export const redirectFromShortUrl = wrapAsync(async (req, res) => {
@@ -24,5 +26,7 @@ export const redirectFromShortUrl = wrapAsync(async (req, res) => {
 export const createCustomShortUrl = wrapAsync(async (req, res) => {
     const { url, slug } = req.body;
     const shortUrl = await createShortUrlWithoutUser(url, slug);
-    res.status(200).json({ shortUrl: process.env.APP_URL + shortUrl });
+    const base = String(process.env.APP_URL ?? "").replace(/\/$/, "");
+    const assembled = `${base}/${shortUrl}`;
+    res.status(200).json({ shortUrl: assembled });
 });

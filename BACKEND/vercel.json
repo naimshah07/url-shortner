@@ -3,11 +3,7 @@
   "buildCommand": "npm install",
   "installCommand": "npm install",
   "framework": null,
-  "functions": {
-    "api/*.js": {
-      "runtime": "@vercel/node@3.0.0"
-    }
-  },
+  
   "rewrites": [
     { "source": "/(.*)", "destination": "/app.js" }
   ]

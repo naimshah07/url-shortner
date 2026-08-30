@@ -19,21 +19,8 @@ const CLIENT_URL_RAW = process.env.CLIENT_URL || "http://localhost:5173";
 const CLIENT_URLS = CLIENT_URL_RAW.split(",").map(url => url.trim());
 
 app.use(cors({
-    origin: (origin, callback) => {
-        if (!origin) return callback(null, true);
-        const allowedList = [
-            "http://localhost:5173",
-            "http://localhost:5174",
-            "http://localhost:5175",
-            ...CLIENT_URLS
-        ];
-        const normalized = origin.endsWith("/") ? origin.slice(0, -1) : origin;
-        if (allowedList.includes(normalized)) return callback(null, true);
-        if (normalized.endsWith(".vercel.app")) return callback(null, true);
-        return callback(new Error("Not allowed by CORS"), false);
-    },
-    credentials: true,
-    optionsSuccessStatus: 204
+    origin: CLIENT_URLS,
+    credentials: true
 }));
 
 app.use(express.json());
