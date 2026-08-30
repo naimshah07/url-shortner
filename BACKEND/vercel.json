@@ -1,10 +1,11 @@
 {
   "version": 2,
+  "outputDirectory": "dist",
   "buildCommand": "npm install",
   "installCommand": "npm install",
   "framework": null,
-  
   "rewrites": [
     { "source": "/(.*)", "destination": "/app.js" }
+  
   ]
 }
