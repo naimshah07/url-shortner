@@ -19,8 +19,16 @@ const CLIENT_URL_RAW = process.env.CLIENT_URL || "http://localhost:5173";
 const CLIENT_URLS = CLIENT_URL_RAW.split(",").map(url => url.trim());
 
 app.use(cors({
-    origin: CLIENT_URLS,
-    credentials: true
+    origin: (origin, cb) => {
+        if (!origin || CLIENT_URLS.includes(origin)) return cb(null, true);
+        cb(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+    methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS",
+    allowedHeaders: "Content-Type,Authorization,Cookie",
+    exposedHeaders: "Set-Cookie",
+    preflightContinue: false,
+    optionsSuccessStatus: 204
 }));
 
 app.use(express.json());
