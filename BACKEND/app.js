@@ -18,18 +18,23 @@ const PORT = process.env.PORT || 3000;
 const CLIENT_URL_RAW = process.env.CLIENT_URL || "http://localhost:5173";
 const CLIENT_URLS = CLIENT_URL_RAW.split(",").map(url => url.trim());
 
-app.use(cors({
-    origin: (origin, cb) => {
-        if (!origin || CLIENT_URLS.includes(origin)) return cb(null, true);
-        cb(new Error("Not allowed by CORS"));
-    },
-    credentials: true,
-    methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS",
-    allowedHeaders: "Content-Type,Authorization,Cookie",
-    exposedHeaders: "Set-Cookie",
-    preflightContinue: false,
-    optionsSuccessStatus: 204
-}));
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && (CLIENT_URLS.includes(origin) || process.env.NODE_ENV !== "production")) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+    } else if (!origin) {
+        res.setHeader("Access-Control-Allow-Origin", "*");
+    }
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,PATCH,OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization,Cookie");
+    res.setHeader("Access-Control-Expose-Headers", "Set-Cookie");
+    if (req.method === "OPTIONS") {
+        res.statusCode = 204;
+        return res.end();
+    }
+    next();
+});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
